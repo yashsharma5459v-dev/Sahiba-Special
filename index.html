@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sahiba's Special Moment 💖</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    background: #08050a;
+    color: white;
+}
+
+/* MAIN SCREEN */
+
+.screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 35%, #3a1830 0%, #160b18 40%, #070408 100%);
+}
+
+/* glowing background */
+
+.glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 126, 171, 0.13);
+    filter: blur(90px);
+    border-radius: 50%;
+}
+
+/* STARS */
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: .5;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.7); }
+    to { opacity: .9; transform: scale(1.4); }
+}
+
+/* INTRO */
+
+.intro {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 10;
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.intro.hide {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
+}
+
+.small-text {
+    opacity: 0;
+    font-size: 14px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #f8cbdc;
+    animation: fadeUp 1.5s ease forwards;
+    animation-delay: 3s;
+}
+
+.title {
+    margin-top: 18px;
+    text-align: center;
+    font-size: clamp(42px, 9vw, 90px);
+    line-height: 1;
+    font-weight: normal;
+    color: #fff5f8;
+    text-shadow:
+        0 0 15px rgba(255, 174, 203, .4),
+        0 0 50px rgba(255, 104, 157, .25);
+
+    opacity: 0;
+    animation: titleIn 2s ease forwards;
+    animation-delay: 3.4s;
+}
+
+.heart {
+    margin-top: 25px;
+    font-size: 28px;
+    opacity: 0;
+    animation: fadeUp 1.5s ease forwards;
+    animation-delay: 4.4s;
+}
+
+@keyframes titleIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        letter-spacing: 12px;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 1px;
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CAT */
+
+.cat-wrapper {
+    position: absolute;
+    bottom: 12%;
+    left: -180px;
+    width: 160px;
+    height: 100px;
+    z-index: 20;
+    animation: catWalk 7s linear forwards;
+}
+
+@keyframes catWalk {
+    0% {
+        left: -180px;
+    }
+
+    45% {
+        left: 42%;
+    }
+
+    65% {
+        left: 48%;
+    }
+
+    100% {
+        left: 110%;
+    }
+}
+
+.cat {
+    position: relative;
+    width: 95px;
+    height: 55px;
+    background: #d97832;
+    border-radius: 45% 50% 45% 40%;
+    box-shadow: 0 8px 20px rgba(0,0,0,.35);
+}
+
+/* ears */
+
+.cat::before,
+.cat::after {
+    content: "";
+    position: absolute;
+    top: -22px;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 28px solid #d97832;
+}
+
+.cat::before {
+    left: 12px;
+    transform: rotate(-12deg);
+}
+
+.cat::after {
+    right: 12px;
+    transform: rotate(12deg);
+}
+
+/* face */
+
+.face {
+    position: absolute;
+    top: 14px;
+    right: 5px;
+    width: 40px;
+    height: 30px;
+}
+
+.eye {
+    position: absolute;
+    top: 5px;
+    width: 6px;
+    height: 8px;
+    background: #21100a;
+    border-radius: 50%;
+}
+
+.eye.left {
+    left: 5px;
+}
+
+.eye.right {
+    right: 5px;
+}
+
+.nose {
+    position: absolute;
+    left: 17px;
+    top: 16px;
+    width: 7px;
+    height: 5px;
+    background: #4c2117;
+    border-radius: 50%;
+}
+
+/* tail */
+
+.tail {
+    position: absolute;
+    left: -25px;
+    top: 4px;
+    width: 45px;
+    height: 15px;
+    border: 7px solid #d97832;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 40px 0 0 0;
+    transform: rotate(-20deg);
+    transform-origin: right center;
+    animation: tailMove .6s infinite alternate;
+}
+
+@keyframes tailMove {
+    from { transform: rotate(-30deg); }
+    to { transform: rotate(10deg); }
+}
+
+/* legs */
+
+.leg {
+    position: absolute;
+    bottom: -22px;
+    width: 13px;
+    height: 25px;
+    background: #c7652b;
+    border-radius: 0 0 10px 10px;
+    animation: legMove .35s infinite alternate;
+}
+
+.leg.one { left: 20px; }
+.leg.two { left: 42px; animation-delay: .15s; }
+.leg.three { left: 65px; animation-delay: .1s; }
+
+@keyframes legMove {
+    from { transform: rotate(10deg); }
+    to { transform: rotate(-15deg); }
+}
+
+/* COUNTDOWN */
+
+.countdown-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 1.5s ease;
+
+    pointer-events: none;
+}
+
+.countdown-screen.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.subtitle {
+    color: #e9b6c8;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.countdown-title {
+    font-size: clamp(30px, 6vw, 60px);
+    font-weight: normal;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.timer {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.time-box {
+    width: 85px;
+    height: 95px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.045);
+    backdrop-filter: blur(10px);
+
+    border-radius: 18px;
+}
+
+.number {
+    font-size: 32px;
+    color: #fff;
+}
+
+.label {
+    margin-top: 5px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #dcaabd;
+    text-transform: uppercase;
+}
+
+/* FINAL */
+
+.final {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(.95);
+    transition: 2s ease;
+
+    text-align: center;
+}
+
+.final.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.final h1 {
+    font-size: clamp(40px, 8vw, 80px);
+    font-weight: normal;
+    text-shadow: 0 0 30px rgba(255,120,170,.5);
+}
+
+.final p {
+    margin-top: 20px;
+    color: #e8bdce;
+    font-size: 17px;
+}
+
+.reveal {
+    margin-top: 35px;
+    padding: 14px 30px;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.07);
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.reveal:hover {
+    background: rgba(255,255,255,.15);
+    transform: scale(1.05);
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+
+    .timer {
+        gap: 8px;
+    }
+
+    .time-box {
+        width: 72px;
+        height: 82px;
+    }
+
+    .number {
+        font-size: 27px;
+    }
+
+    .cat-wrapper {
+        bottom: 15%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+
+    <div class="glow"></div>
+
+    <!-- STARS -->
+
+    <div class="star" style="left:10%;top:15%"></div>
+    <div class="star" style="left:22%;top:32%"></div>
+    <div class="star" style="left:75%;top:18%"></div>
+    <div class="star" style="left:88%;top:40%"></div>
+    <div class="star" style="left:65%;top:70%"></div>
+    <div class="star" style="left:35%;top:75%"></div>
+    <div class="star" style="left:52%;top:12%"></div>
+    <div class="star" style="left:92%;top:80%"></div>
+
+    <!-- INTRO -->
+
+    <div class="intro" id="intro">
+
+        <div class="cat-wrapper">
+
+            <div class="cat">
+
+                <div class="tail"></div>
+
+                <div class="face">
+                    <div class="eye left"></div>
+                    <div class="eye right"></div>
+                    <div class="nose"></div>
+                </div>
+
+                <div class="leg one"></div>
+                <div class="leg two"></div>
+                <div class="leg three"></div>
+
+            </div>
+
+        </div>
+
+        <div class="small-text">
+            Something special is waiting...
+        </div>
+
+        <div class="title">
+            Sahiba's<br>
+            Special Moment
+        </div>
+
+        <div class="heart">
+            ♡
+        </div>
+
+    </div>
+
+    <!-- COUNTDOWN -->
+
+    <div class="countdown-screen" id="countdown">
+
+        <div class="subtitle">
+            A little more waiting
+        </div>
+
+        <div class="countdown-title">
+            Something special is coming...
+        </div>
+
+        <div class="timer">
+
+            <div class="time-box">
+                <div class="number" id="days">00</div>
+                <div class="label">Days</div>
+            </div>
+
+            <div class="time-box">
+                <div class="number" id="hours">00</div>
+                <div class="label">Hours</div>
+            </div>
+
+            <div class="time-box">
+                <div class="number" id="minutes">00</div>
+                <div class="label">Minutes</div>
+            </div>
+
+            <div class="time-box">
+                <div class="number" id="seconds">00</div>
+                <div class="label">Seconds</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FINAL -->
+
+    <div class="final" id="final">
+
+        <div class="subtitle">
+            8 December 2026
+        </div>
+
+        <h1>
+            It's finally time,<br>
+            Sahiba 💖
+        </h1>
+
+        <p>
+            I have something special for you...
+        </p>
+
+        <button class="reveal" onclick="revealMessage()">
+            Look Here ♡
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* COUNTDOWN DATE */
+
+const targetDate = new Date("December 8, 2026 00:00:00").getTime();
+
+const intro = document.getElementById("intro");
+const countdown = document.getElementById("countdown");
+const final = document.getElementById("final");
+
+function updateTimer() {
+
+    const now = new Date().getTime();
+
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+
+        countdown.classList.remove("show");
+        final.classList.add("show");
+
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24))
+        / (1000 * 60 * 60)
+    );
+
+    const minutes = Math.floor(
+        (distance % (1000 * 60 * 60))
+        / (1000 * 60)
+    );
+
+    const seconds = Math.floor(
+        (distance % (1000 * 60))
+        / 1000
+    );
+
+    document.getElementById("days").innerText =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").innerText =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").innerText =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").innerText =
+        String(seconds).padStart(2, "0");
+}
+
+/*
+   INTRO SEQUENCE
+   Cat walks first.
+   Then title appears.
+   Then countdown opens.
+*/
+
+setTimeout(() => {
+
+    intro.classList.add("hide");
+
+    setTimeout(() => {
+        countdown.classList.add("show");
+    }, 1000);
+
+}, 7500);
+
+updateTimer();
+
+setInterval(updateTimer, 1000);
+
+
+/* FINAL BUTTON */
+
+function revealMessage() {
+
+    alert(
+        "Sahiba ❤️\n\n" +
+        "This little website was made just for you."
+    );
+
+}
+
+</script>
+
+</body>
+          </html>
